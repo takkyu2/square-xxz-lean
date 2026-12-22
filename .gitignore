@@ -1,0 +1,32 @@
+/.lake/
+/docs/Guide.aux
+/docs/Guide.log
+/docs/Guide.out
+/docs/Guide.pdf
+/docs/Guide.toc
+/scripts/__pycache__/
+.DS_Store
+
+# Generated Lean certificate payload (30,772 files / 4.58 GB), distributed separately
+# as square_xxz_generated_d09fa2c7a.tar.zst (see docs/Certificates.md)
+/XXZ/Checks/
+/XXZ/Exhaust.lean
+/XXZ/Prices.lean
+/XXZ/ClusterInput.lean
+/XXZ/SheetData/
+/XXZ/BandsSeeds.lean
+/XXZ/Tiled/
+/XXZ/TraceRules.lean
+/XXZ/TraceVectors.lean
+/XXZ/Measures/
+/XXZ/Spatial/
+/XXZ/Atlas/
+/XXZ/PrismX.lean
+/XXZ/PrismZ.lean
+/XXZ/SpinData/
+/XXZ/Concert/
+/XXZ/Pigment/
+/XXZ/Chord/
+/XXZ/Surf/
+/XXZ/Lace/
+/XXZ/Weft/

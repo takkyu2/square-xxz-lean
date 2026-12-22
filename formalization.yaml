@@ -1,0 +1,1852 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Ground-State Phases, Optical Drude Weight, and the Zero-Magnetization Plateau in the Square-Lattice Spin-1/2 XXZ Model",
+    "description": "We rigorously formalize the infinite-volume ground-state phase structure of interacting hard-core bosons (equivalently the spin-1/2 XXZ model) on the two-dimensional square lattice across the anisotropy-field plane. Throughout the open easy plane |Delta| < 1 and on the nonzero-field isotropic face Delta = 1, h != 0, all translation-invariant ground states agree on charge-neutral observables and are Borel mixtures over a single U(1) phase orbit; wherever the maximal transverse polarization M > 0, orthogonal (S^y) correlations in the x-polarized pure state decay stretched-logarithmically in space and imaginary time as O(exp[-10^-5 {log(e + s)}^(3/5)]) and every ground state has strictly positive isotropic volume-first optical Drude weight D_a > 0. This superfluid regime forms an open two-dimensional phase in the easy plane containing two-sided neighborhoods of every nonsaturated XY point (Delta = 0), the entire repulsive zero-field segment (0 <= Delta < 1, h = 0), and an easy-plane corner adjacent to isotropy, with condensation and positive optical Drude weight extending onto the nonzero-field isotropic face (Delta = 1, 0 < |h|/J < eps). At the isotropic Heisenberg point Delta = 1, h = 0, an S^2 sphere of degenerate infinite-volume Néel states with squared radius r_N^2 >= 81/10000 exhausts all periodic ground states. Throughout the easy axis Delta > 1, every zero-field minimizer satisfies b_z >= 1/2000 and rho_0 = 0; an incompressible zero-magnetization checkerboard plateau opens with positive half-width h_c > 0 closing within c d <= h_c/J <= 39 sqrt(d) as d = Delta - 1 -> 0+, and its strong-repulsion lower edge converges uniformly to the hard-square constant C_square in (1.273432, 1.4241659), strictly above 4/pi. All 132 public theorems are verified by the standard Lean 4.36.0 kernel.",
+    "authors": [
+      "Kou Misaki"
+    ],
+    "responsible_maintainers": [
+      "Kou Misaki"
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Ground-State Phases, Optical Drude Weight, and the Zero-Magnetization Plateau in the Square-Lattice Spin-1/2 XXZ Model",
+      "authors": [
+        "Kou Misaki"
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Original self-contained formalization of all 132 public theorems on the square-lattice hard-core Bose-Hubbard and spin-1/2 XXZ model, including full-Fock thermodynamic limits, U(1) and S^2 ground-state classification, stretched-logarithmic orthogonal decay, isotropic volume-first optical Drude weights, continuous-anisotropy reflection-positivity certificates across Delta = 1, the easy-axis zero-magnetization plateau and linear closing bound, and the hard-square constant interval."
+    },
+    {
+      "title": "Phase transitions in quantum spin systems with isotropic and nonisotropic interactions",
+      "authors": [
+        "Freeman J. Dyson",
+        "Elliott H. Lieb",
+        "Barry Simon"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF01106729",
+      "location": "Journal of Statistical Physics 18 (1978), 335-383",
+      "note": "Historical reflection-positivity and infrared-bound framework. No external theorem is assumed."
+    },
+    {
+      "title": "The XY model has long-range order for all spins and all dimensions greater than one",
+      "authors": [
+        "Tom Kennedy",
+        "Elliott H. Lieb",
+        "B. Sriram Shastry"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.61.2582",
+      "location": "Physical Review Letters 61 (1988), 2582-2584",
+      "note": "Historical context for two-dimensional XY ground-state order. No external theorem is assumed."
+    },
+    {
+      "title": "Existence of long-range order in the XXZ model",
+      "authors": [
+        "Kenn Kubo",
+        "Tatsuya Kishi"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.61.2585",
+      "location": "Physical Review Letters 61 (1988), 2585-2587",
+      "note": "Historical context for XXZ long-range order away from isotropy. No external theorem is assumed."
+    },
+    {
+      "title": "Establishing Néel order in the square-lattice antiferromagnetic Heisenberg model: a bootstrap proof",
+      "authors": [
+        "N. Chadha",
+        "T. Wang",
+        "P. A. Nosov",
+        "M. G. Scheer",
+        "E. Khalaf"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://arxiv.org/abs/2611.03241",
+      "location": "arXiv:2611.03241v1 (2026)",
+      "note": "Related recent work on square-lattice Heisenberg Néel order. No theorem or numerical certificate is assumed."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/square-xy-bec-lean",
+      "relationship": "adapts",
+      "note": "The in-tree XY/ library adapts the companion K = 0 hard-core Bose gas formalization (Palomar Registry entry PALOMAR-2026-12-19-000307, which applies solely to that earlier K = 0 project). No external Lean package other than Mathlib is imported at build time."
+    },
+    {
+      "id": "https://github.com/takkyu2/honeycomb-neel-lean",
+      "relationship": "adapts",
+      "note": "The positive block-completion argument in XXZ/CompletionC.lean adapts the reflection-completion pattern from the companion honeycomb spin-1/2 antiferromagnet formalization (HexagonMath 2612.03256v1)."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent designed and implemented the formal proofs, certificate converters, verification scripts, and documentation.",
+        "prompting_notes": "The author supplied the physical model, target statements, analytical ingredients, and verification constraints (zero sorry in proofs, standard three axioms only, and kernel-checked rational/integer certificates)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All 132 declarations in Challenge.lean. Counts refer to Solution.lean and its full proof dependencies. The independent Mathlib-only specification has one proof slot per public statement.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "SquareXXZ.nonvacuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.thermodynamic",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.periodic",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.thermal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.particle_hole",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.interior",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strong_attraction",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.saturated_region",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.maximal_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.coupling_limits",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.phase_action",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.response_bounds",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_equation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_neutral",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_cooling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.saturation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.odd_torus",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.charge_test",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plateau_properties",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.bulk_optical_profile",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.spatial_averages",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.maximal_condensation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plateau_exact",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.hard_square",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.edge_lower",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.hard_square_upper",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.auxiliary_gap",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.hard_square_stripes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neutral_sign",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.occupation_determines",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.field_kernel",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.polarized",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.disordered",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.gaussian_domination",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.quadratic_charge",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.repulsive_center",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_condensation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_stagger",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_continuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strong_stagger",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_optical_profile",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_strip",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.transverse_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.tangential_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_neutral",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_cooling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_circle",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_strip_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.field_support",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_neutral",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_cooling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_circle",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_coherence",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_local",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_equation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.boundary_equation",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.boundary_filling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_neutral",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_cooling",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_circle",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_coherence",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.phase_law",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.maximal_clustering",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.periodic_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neel_sphere",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.euclidean_unique",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.maximal_time_cluster",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neel_time_cluster",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.thermal_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.thermal_slopes",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.axis_magnitude",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.axis_continuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.tilt_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.explicit_center",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.explicit_axis",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_power",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neel_sum_rule",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.center_endpoint",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.axis_disjoint",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.checker_absence",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.repulsive_intensity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strong_plateau",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strong_thermal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strong_tangent",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.edge_charge",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.edge_limit",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.rotated_trial",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.cluster_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.cluster_center",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.cluster_axis",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.time_distance",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_power",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.xy_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.insertion_moment",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.exchange_tail",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.sparse_rate",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.transfer_test",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.order_neighborhood",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.local_magnetization_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.local_magnetization_attainment",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.local_window_bound",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.local_phase_equal",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.polynomial_phase_rigidity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.polynomial_local_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.robust_exchange",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.ordered_current",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.ordered_decay",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.ordered_optical",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.plane_continuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.star_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.boundary_continuity",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.spatial_upper",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.strip_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.turned_pressure",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neel_lower",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_neighborhood",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.width_sqrt",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.isotropic_band",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.checkerboard_order",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.axis_endpoint",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.neel_pair",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.repulsive_plane",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.ordered_region",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.axis_plateau",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.hard_square_strict",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "SquareXXZ.width_linear",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "The specification retains the full Fock space without restricting to a fixed particle-number sector. Bulk pressure limits and fixed positive-frequency optical limits are taken along all integer torus side lengths >= 3, including odd tori, and the optical thermodynamic limit strictly precedes the zero-frequency limit. At every easy-axis coupling (Delta > 1), the finite-box charge gap holds for all sufficiently large box sides divisible by a fixed even period 2R, whereas odd tori admit no positive centered charge gap. The orthogonal-spin decay envelope is a stretched exponential in log(e + s) and applies specifically to the x-polarized pure state aligned with the auxiliary source. The strong-repulsion hard-square limit K/t -> infinity is taken after the infinite-volume limit at each coupling. See docs/Audit.md for exact definitions and quantifier scopes."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified by the standard Lean 4.36.0 kernel (scripts/verify.sh: 33,491 jobs, 89,572 audited declarations, standard three axioms [propext, Classical.choice, Quot.sound] only). No external kernel export/replay (such as con-ron) and no external registry or peer review are claimed."
+  },
+  "alignment": {
+    "targets": [
+      "SquareXXZ.nonvacuity",
+      "SquareXXZ.thermodynamic",
+      "SquareXXZ.periodic",
+      "SquareXXZ.thermal",
+      "SquareXXZ.particle_hole",
+      "SquareXXZ.interior",
+      "SquareXXZ.strong_attraction",
+      "SquareXXZ.saturated_region",
+      "SquareXXZ.maximal_order",
+      "SquareXXZ.coupling_limits",
+      "SquareXXZ.phase_action",
+      "SquareXXZ.response_bounds",
+      "SquareXXZ.xy_equation",
+      "SquareXXZ.xy_neutral",
+      "SquareXXZ.xy_cooling",
+      "SquareXXZ.xy_order",
+      "SquareXXZ.xy_optical",
+      "SquareXXZ.saturation",
+      "SquareXXZ.odd_torus",
+      "SquareXXZ.charge_test",
+      "SquareXXZ.plateau_properties",
+      "SquareXXZ.bulk_optical_profile",
+      "SquareXXZ.spatial_averages",
+      "SquareXXZ.maximal_condensation",
+      "SquareXXZ.plateau_exact",
+      "SquareXXZ.hard_square",
+      "SquareXXZ.edge_lower",
+      "SquareXXZ.hard_square_upper",
+      "SquareXXZ.auxiliary_gap",
+      "SquareXXZ.hard_square_stripes",
+      "SquareXXZ.neutral_sign",
+      "SquareXXZ.occupation_determines",
+      "SquareXXZ.field_kernel",
+      "SquareXXZ.polarized",
+      "SquareXXZ.disordered",
+      "SquareXXZ.gaussian_domination",
+      "SquareXXZ.quadratic_charge",
+      "SquareXXZ.repulsive_center",
+      "SquareXXZ.center_condensation",
+      "SquareXXZ.center_stagger",
+      "SquareXXZ.center_continuity",
+      "SquareXXZ.strong_stagger",
+      "SquareXXZ.center_optical_profile",
+      "SquareXXZ.center_strip",
+      "SquareXXZ.transverse_pressure",
+      "SquareXXZ.tangential_pressure",
+      "SquareXXZ.center_neutral",
+      "SquareXXZ.center_cooling",
+      "SquareXXZ.center_circle",
+      "SquareXXZ.center_optical",
+      "SquareXXZ.center_strip_optical",
+      "SquareXXZ.field_support",
+      "SquareXXZ.plane_neutral",
+      "SquareXXZ.plane_cooling",
+      "SquareXXZ.plane_circle",
+      "SquareXXZ.plane_optical",
+      "SquareXXZ.plane_coherence",
+      "SquareXXZ.plane_local",
+      "SquareXXZ.plane_equation",
+      "SquareXXZ.boundary_equation",
+      "SquareXXZ.boundary_filling",
+      "SquareXXZ.isotropic_neutral",
+      "SquareXXZ.isotropic_cooling",
+      "SquareXXZ.isotropic_circle",
+      "SquareXXZ.isotropic_optical",
+      "SquareXXZ.isotropic_coherence",
+      "SquareXXZ.phase_law",
+      "SquareXXZ.maximal_clustering",
+      "SquareXXZ.periodic_rigidity",
+      "SquareXXZ.neel_sphere",
+      "SquareXXZ.euclidean_unique",
+      "SquareXXZ.maximal_time_cluster",
+      "SquareXXZ.neel_time_cluster",
+      "SquareXXZ.thermal_pressure",
+      "SquareXXZ.thermal_slopes",
+      "SquareXXZ.axis_magnitude",
+      "SquareXXZ.axis_continuity",
+      "SquareXXZ.tilt_bound",
+      "SquareXXZ.explicit_center",
+      "SquareXXZ.explicit_axis",
+      "SquareXXZ.center_power",
+      "SquareXXZ.center_decay",
+      "SquareXXZ.neel_sum_rule",
+      "SquareXXZ.center_endpoint",
+      "SquareXXZ.axis_disjoint",
+      "SquareXXZ.checker_absence",
+      "SquareXXZ.repulsive_intensity",
+      "SquareXXZ.strong_plateau",
+      "SquareXXZ.strong_thermal",
+      "SquareXXZ.strong_tangent",
+      "SquareXXZ.edge_charge",
+      "SquareXXZ.edge_limit",
+      "SquareXXZ.rotated_trial",
+      "SquareXXZ.cluster_pressure",
+      "SquareXXZ.cluster_center",
+      "SquareXXZ.cluster_axis",
+      "SquareXXZ.time_distance",
+      "SquareXXZ.xy_power",
+      "SquareXXZ.xy_decay",
+      "SquareXXZ.insertion_moment",
+      "SquareXXZ.exchange_tail",
+      "SquareXXZ.sparse_rate",
+      "SquareXXZ.transfer_test",
+      "SquareXXZ.order_neighborhood",
+      "SquareXXZ.local_magnetization_bound",
+      "SquareXXZ.local_magnetization_attainment",
+      "SquareXXZ.local_window_bound",
+      "SquareXXZ.local_phase_equal",
+      "SquareXXZ.polynomial_phase_rigidity",
+      "SquareXXZ.polynomial_local_order",
+      "SquareXXZ.robust_exchange",
+      "SquareXXZ.ordered_current",
+      "SquareXXZ.ordered_decay",
+      "SquareXXZ.ordered_optical",
+      "SquareXXZ.plane_continuity",
+      "SquareXXZ.star_pressure",
+      "SquareXXZ.boundary_continuity",
+      "SquareXXZ.spatial_upper",
+      "SquareXXZ.strip_pressure",
+      "SquareXXZ.turned_pressure",
+      "SquareXXZ.neel_lower",
+      "SquareXXZ.isotropic_neighborhood",
+      "SquareXXZ.width_sqrt",
+      "SquareXXZ.isotropic_band",
+      "SquareXXZ.checkerboard_order",
+      "SquareXXZ.axis_endpoint",
+      "SquareXXZ.neel_pair",
+      "SquareXXZ.repulsive_plane",
+      "SquareXXZ.ordered_region",
+      "SquareXXZ.axis_plateau",
+      "SquareXXZ.hard_square_strict",
+      "SquareXXZ.width_linear"
+    ]
+  }
+}

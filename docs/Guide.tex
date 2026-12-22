@@ -1,0 +1,896 @@
+% Rebuild with pdfLaTeX, twice, in the docs directory.
+% All figures here are vector drawings of definitions or proven inequalities.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=15pt,
+            headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage[scale=.91]{tgheros}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{booktabs,array,tabularx,microtype,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{132E40}
+\definecolor{evergreen}{HTML}{006C62}
+\definecolor{burnt}{HTML}{A83D16}
+\definecolor{muted}{HTML}{415C6B}
+\definecolor{rulegray}{HTML}{A6BEC2}
+\definecolor{mint}{HTML}{E7F4EF}
+\definecolor{cream}{HTML}{FCEEE4}
+\definecolor{paperblue}{HTML}{EDF3F6}
+\hypersetup{pdftitle={Order and transport in the square-lattice XXZ model},
+ pdfauthor={Kou Misaki},pdfsubject={A guide to the 132 Lean theorems for hard-core bosons with nearest-neighbor interaction},
+ colorlinks=true,linkcolor=evergreen,urlcolor=evergreen,bookmarksopen=true,
+ pdfdisplaydoctitle=true}
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\sectiontag}{Results}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}SQUARE-LATTICE XXZ\enspace
+  \textcolor{rulegray}{/}\enspace\textcolor{evergreen}{LEAN 4.36.0}}
+\fancyhead[R]{\sffamily\small\color{muted}\sectiontag}
+\fancyfoot[L]{\sffamily\small\color{muted}Hard-core bosons\enspace
+  \textcolor{rulegray}{/}\enspace A guide to the formal proof}
+\fancyfoot[R]{\sffamily\small\color{evergreen}\bfseries\thepage}
+\renewcommand{\headrule}{\color{rulegray}\hrule width\headwidth height .55pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.22}
+\linespread{1.08}
+\raggedbottom
+\newcommand{\guidepage}[3]{\clearpage\renewcommand{\sectiontag}{#2}%
+  \pdfbookmark[1]{#3}{page#1}\hypertarget{p#1}{}%
+  {\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\addvspace{9pt}{\large\sffamily\bfseries\color{evergreen}#1\par}\nobreak}
+\newcommand{\flag}[1]{{\sffamily\small\bfseries\color{evergreen}#1}\enspace}
+\newcommand{\scope}{{\sffamily\small\bfseries\color{burnt}Scope}\enspace}
+\newcommand{\route}[1]{\par\vfill\noindent{\color{rulegray}\hrule height .55pt}\vspace{5pt}%
+  {\footnotesize\raggedright\color{muted}\sffamily\bfseries\textcolor{evergreen}{IN LEAN}\quad
+   \mdseries#1\par}}
+\newcommand{\lean}[1]{\mbox{\texttt{\detokenize{#1}}}}
+\newcommand{\go}[2]{\hyperlink{p#1}{\textbf{#2}}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\hc}{h_{\mathrm c}}
+\newcommand{\cs}{C_{\square}}
+\newcommand{\cond}{\rho_0}
+\newcommand{\bz}{b_z}
+\newcommand{\rN}{r_{\mathrm N}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\half}{\tfrac12}
+\newcommand{\unit}{\mathbf 1}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+\pdfbookmark[1]{Results and reading map}{overview}
+{\sffamily\bfseries\fontsize{28}{30}\selectfont
+ Order and transport in the\\square-lattice XXZ model\par}
+\vspace{3pt}
+{\sffamily\large\color{evergreen}Hard-core bosons with nearest-neighbor interaction\par}
+
+On the half-filled line, the direction of long-range order changes at the
+antiferromagnetic isotropic point. The formal proof gives uniform lower bounds
+on both sides, identifies the full sphere of phases at the point, and bounds
+the cost of changing the density on the easy-axis side.
+
+\topic{The model}
+\flag{Definitions}Each site carries one two-level orbital with
+$b=|0\rangle\langle1|$ and $n=b^\dagger b$, and operators on distinct sites commute.
+We set the lattice spacing and $\hbar$ to one, and count each nearest-neighbor edge once on a square torus:
+\[
+ H=-t\sum_{\langle i,j\rangle}(b_i^\dagger b_j+b_j^\dagger b_i)
+       +K\sum_{\langle i,j\rangle}n_i n_j-\mu\sum_i n_i ,
+ \qquad t>0,\quad K,\mu\in\R .
+\]
+We write $J=2t$, $\Delta=K/J$, and $u=(\mu-2K)/J$, so that the center $u=0$
+is the particle--hole symmetry line. Throughout, $\cond$ denotes the condensate density,
+$\bz$ the checkerboard intensity, and $\rN$ the N\'eel radius.
+
+\topic{Three results at the center}
+\flag{Derived}The bounds below hold for every one-cell translation-invariant
+energy-density minimizer. At $\Delta=1$ the displayed quantity is the sum of
+the two intensities.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small,text=ink}]
+\fill[mint] (0,0) rectangle (5.18,1.68);
+\fill[paperblue] (5.28,0) rectangle (10.14,1.68);
+\fill[cream] (10.24,0) rectangle (15.42,1.68);
+\node[font=\sffamily\bfseries\small,text=evergreen] at (2.59,1.26) {EASY PLANE};
+\node[font=\sffamily\bfseries\small] at (7.71,1.26) {ISOTROPY};
+\node[font=\sffamily\bfseries\small,text=burnt] at (12.83,1.26) {EASY AXIS};
+\node at (2.59,.73) {$0\le\Delta<1$};
+\node at (7.71,.73) {$\Delta=1$};
+\node at (12.83,.73) {$\Delta>1$};
+\node at (2.59,.27) {$\cond\ge 1/1000$};
+\node at (7.71,.27) {$\rN^2\ge81/10000$};
+\node at (12.83,.27) {$\bz\ge 1/2000$};
+\end{tikzpicture}
+\end{center}
+
+\topic{Reading map}
+{\small
+\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\go{2}{States and response} & Boxes, the phase circle, optical limits,
+decay and the open ordered region & \go{2}{2--6}\\
+\midrule
+\go{7}{The isotropic point} & Periodic phases, spin correlations and the
+interval certificates & \go{7}{7--9}\\
+\midrule
+\go{10}{Charge and width} & Parity, the plateau, its width near isotropy
+and the limiting lower edge & \go{10}{10--13}\\
+\midrule
+\go{14}{Verification} & Public declarations, computational witnesses and checks
+& \go{14}{14}\\
+\bottomrule
+\end{tabularx}}
+
+\scope The guide distinguishes classification of minimizing states from
+the regions where the proof establishes a strictly positive order parameter.
+It states the volume, temperature and frequency limits separately.
+
+\route{Start at \lean{Challenge.lean} for the definitions and 132 statements.
+The public namespace is \lean{SquareXXZ}. Each entry in \lean{docs/Theorems.md}
+links to the statement, proof, public declaration and axiom query.}
+
+\guidepage{2}{Thermodynamic limit}{Which states minimize the energy?}
+\flag{Definitions}The box is $(\Z/\ell\Z)^2$, with $\ell=L+3$ and
+$V=\ell^2$. A wave function assigns a complex amplitude to each of the $2^V$
+occupations. The minimum $E_L$ is taken over \emph{all} normalized vectors,
+including superpositions of different particle numbers. Write $P_L=-E_L/V$.
+
+A word is an ordered list of creation and annihilation operators. An infinite
+state $\omega$ gives one complex number for each word. Its restriction to
+every finite set must lie in the closed convex hull of normalized vector
+states on that set. A single table of words enforces consistency on overlaps.
+
+\topic{From boxes to the variational pressure}
+For one-cell translation-invariant states define
+\[
+ e(\omega)=-2t\sum_{a=x,y}\Rea\,\omega(b_0^\dagger b_{e_a})
+       +K\sum_{a=x,y}\omega(n_0 n_{e_a})-\mu\omega(n_0),
+ \qquad P=\sup_\omega[-e(\omega)] .
+\]
+\flag{Derived}Compactness provides finite-box ground vectors and accumulation
+points of their local word tables. Restricting an infinite trial state to a
+square and closing its seams shifts the energy by at most
+$(8|t|+4|K|)/\ell$ per site, so translation averages of box minimizers have
+minimizing limit points; applying this to every subsequence gives
+$P_L\to P$ along \emph{all} integer side lengths.
+
+\topic{Why averaging the state is unnecessary}
+For $t>0$, the modulus of a ground vector is again a ground vector, and any
+zero propagates along allowed nearest-neighbor exchanges. Summing translates
+of the modulus yields a translation-invariant reference vector positive
+wherever the original amplitude is nonzero. Any linear combination canceling
+that amplitude at one site vanishes at all translates, proving invariance even
+at sector crossings; every unaveraged local limit thus minimizes $e$.
+
+\topic{Temperature and box size}
+The full-trace pressure $P_{\beta,L}=(\beta V)^{-1}\log\tr\e^{-\beta H}$
+has a limit $P_\beta$ at each fixed $\beta>0$. The estimates
+\[
+ |P_{\beta,L}-P_\beta|\le (8|t|+4|K|)/\ell,\qquad
+ 0\le P_\beta-P\le 1/\beta
+\]
+keep the two limits separate. In regions of neutral uniqueness the full
+Gibbs states also converge as $\beta,L\to\infty$ independently, and cooling
+each finite box first gives the same symmetric state.
+
+\topic{Particle--hole symmetry}
+Exchanging occupied and empty sites sends $\mu$ to $4K-\mu$. On every
+torus, and after passage to the limit, the resulting identity is
+\[
+              P(4K-\mu)=P(\mu)-\mu+2K ,
+\]
+where $t,K$ are held fixed. The finite thermal state at $\mu=2K$ has
+density $1/2$. This symmetry alone does not imply a plateau. Page 10
+explains the extra energy estimate that is needed.
+
+\route{\lean{XXZ/Variational.lean} proves the seam comparison and
+\lean{XXZ/Perron.lean} removes the translation average. Public results include
+\lean{nonvacuity}, \lean{thermodynamic}, \lean{periodic}, \lean{thermal},
+\lean{thermal_pressure}, and \lean{particle_hole}.}
+
+\guidepage{3}{Phase classification}{How a circle of states emerges}
+\flag{Definitions}Write $\alpha(\omega)=\omega(b_0)$ and let $M$ be the
+largest $2\Rea\,\alpha$ on the minimizing face. For a nonempty finite set $F$
+put
+\[
+ A_F=|F|^{-1}\sum_{x\in F}b_x,\qquad
+ \cond(\omega)=\inf_F\omega(A_F^\dagger A_F).
+\]
+For a translation-invariant state the square-window averages tend to this
+infimum. On an extreme minimizer $\cond=|\alpha|^2$. Some extreme minimizer
+attains $M$, with $\alpha=M/2$ real.
+
+\topic{The essential equality is local}
+\flag{Derived}A word has charge $q$ equal to its number of creations minus
+its number of annihilations. In either of the regions
+\[
+      -1<\Delta<1 \qquad\text{or}\qquad \Delta=1,\quad u\ne0 ,
+\]
+\emph{all} minimizers agree on \emph{every} word of charge zero. In particular
+they give the same $\cond$, which must therefore equal $M^2/4$.
+
+An auxiliary real source $-\lambda\sum_i(b_i+b_i^\dagger)$ gives a simple
+finite-box ground level with gap at least $2\lambda$ for
+$\lambda>0$ and $|\Delta|\le1$. The infinite-volume source pressure has
+right derivative $M$ at zero. For the open plane a conditional variance
+estimate controls stationary differences between adjacent sites. The proof
+shows these differences vanish, then propagates along lattice paths and
+deduces neutral agreement. At the isotropic boundary a separate argument
+uses the nonzero field to select the maximum after phase alignment.
+
+\topic{From the local equality to all states}
+When $M=0$ the minimizer is unique. Otherwise, rotating an extreme minimizer
+to positive real amplitude puts it in the unique maximizing state $\eta$.
+Every $z\in\T=\{z\in\C:|z|=1\}$ gives one extreme state, and all
+minimizers have the form
+\[
+  \omega(w)=\int_{\T} z^{-q(w)}\eta(w)\,\dd p(z).
+\]
+The same Borel probability measure $p$ works for all words. When $M>0$,
+clustering in the aligned state yields words of each charge whose
+expectations are nonzero. Dividing the corresponding mixture values by
+those expectations recovers all Fourier coefficients of $p$. This proves
+uniqueness of the measure.
+
+\topic{A mixture can have zero amplitude and positive order}
+Assigning equal weight to the two opposite phases $z=1$ and $z=-1$ cancels their
+one-site amplitudes, yet $b_0^\dagger b_x$ has charge zero and takes the same
+value in every mixture as in $\eta$. Spatial clustering therefore implies
+\[
+           \lim_{x\to\infty}\omega(b_0^\dagger b_x)=M^2/4 ,
+\]
+as $x$ leaves every finite set, which is strictly stronger than convergence of
+square averages.
+
+\route{\lean{XXZ/SourceGap.lean}, \lean{XXZ/Conditional.lean}, \lean{XXZ/ControlAgree.lean}, and
+\lean{XXZ/FieldOrbit.lean} lead to \lean{plane_neutral} and \lean{isotropic_neutral}.
+See \lean{phase_law}, \lean{plane_coherence}, \lean{isotropic_coherence},
+and \lean{periodic_rigidity} for the classification.}
+
+\guidepage{4}{Linear response}{Why the optical limit is unique}
+\flag{Definitions}Fix a normalized ground vector $\psi$, set
+$A=H-E_L I$, and choose a coordinate axis $a$. In the units used here the
+directed hopping sum and the current are
+\[
+ B_a=\sum_x b_x^\dagger b_{x+e_a},\qquad
+ \mathcal J_a=it(B_a-B_a^\dagger).
+\]
+At imaginary frequency $\nu>0$ the response per site is
+\[
+ k_{L,a}(\nu,\psi)=
+ \frac{2t}{V}\Rea\avg{\psi,B_a\psi}-
+ \frac{2}{V}\Rea\avg{\mathcal J_a\psi,\,
+ A(A^2+\nu^2 I)^{-1}\mathcal J_a\psi}.
+\]
+The energy shift uses the total ground energy. A zero eigenvalue of $A$
+contributes zero to the second term at each positive frequency.
+
+\topic{Two limits, in a fixed order}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={text=ink,font=\sffamily\small},
+  flow/.style={-{Stealth[length=2.3mm]},draw=evergreen,line width=.9pt}]
+\fill[paperblue] (0,-.5) rectangle (3.6,.5);
+\fill[mint] (7.2,-.5) rectangle (10.25,.5);
+\fill[paperblue] (13.35,-.5) rectangle (15.45,.5);
+\node at (1.8,0) {\large $k_{L,a}(\nu,\psi)$};
+\node at (8.725,0) {\large $k_a(\nu)$};
+\node at (14.4,0) {\large $D_a$};
+\draw[flow] (3.72,0)--(7.06,0);
+\draw[flow] (10.37,0)--(13.21,0);
+\node at (5.39,.39) {$L\to\infty$};
+\node at (5.39,-.41) {fixed $\nu>0$};
+\node at (11.8,.39) {$\nu\downarrow0$};
+\node[font=\sffamily\footnotesize,text=muted] at (5.2,-.93)
+ {All integer sides and all normalized ground vectors};
+\end{tikzpicture}
+\end{center}
+For every fixed $\nu>0$ and $\epsilon>0$, the first arrow requires
+$|k_{L,a}(\nu,\psi)-k_a(\nu)|<\epsilon$ for \emph{every} sufficiently
+large $L$ and \emph{every} ground vector. The threshold may depend on
+$\nu$ and $\epsilon$.
+
+\topic{What makes the first limit independent of the vector?}
+\flag{Derived}In an orthonormal eigenbasis $A v_j=\lambda_j v_j$,
+put $p_j=|\avg{v_j,\mathcal J_a\psi}|^2/V$. The subtracted term is
+twice the nonnegative response $R$, with odd moments $m_{2r+1}$,
+\[
+ R(\nu)=\sum_j p_j\frac{\lambda_j}{\lambda_j^2+\nu^2},
+ \qquad m_{2r+1}=\sum_j p_j\lambda_j^{2r+1}.
+\]
+For instance, $2Vm_1$ is the ground expectation of
+$[\mathcal J_a,[H,\mathcal J_a]]$. Only overlapping supports contribute.
+The higher odd moments likewise reduce to nested local commutators.
+Their factorial bounds let the proof compare two spectral responses at
+fixed positive $\nu$. The limiting moments use only neutral local words.
+Two sequences with the same limits on those words therefore have the
+same response limit. Compactness and neutral agreement upgrade this
+to the uniform statement above.
+
+The finite kernels coincide on both axes and lie between $0$ and
+$2tG$, where $G$ is the real nearest-neighbor one-body expectation.
+Monotonicity in positive frequency gives the second arrow. In either region
+on page 3 there is a unique $D_x=D_y$ common to all minimizers.
+
+\scope A static twist, or a choice of frequency tied to $L$, would test a
+different limit.
+
+\route{The public definitions are \lean{current}, \lean{kubo}, \lean{Optical}, and
+\lean{drude}. Read \lean{XXZ/CurrentBounds.lean}, \lean{XXZ/Probes.lean}, and \lean{XXZ/Optical.lean}
+for the moment comparison, then \lean{plane_optical} and \lean{isotropic_optical}.}
+
+\guidepage{5}{The ordered phase}{From local order to positive transport}
+\flag{Derived}Assume $M>0$ in one of the two regions on page 3.
+There are two separate conclusions. The correlation bound refers to the
+real phase $\eta$ satisfying $2\Rea\,\eta(b_0)=M$. The optical weight is
+common to all minimizers, including all mixtures.
+
+\topic{Uniform control at finite energy excess}
+Let $v$ be a normalized trial vector with
+$\avg{v,Hv}-E_L\le s$ for $s>0$. The error $s$ is a \emph{total} energy, even for a
+large box. For each integer $m\ge0$ and tolerance $\epsilon>0$, the proof
+chooses $\delta>0$ and a minimum window size. For any larger square of
+side $R+3$ with
+\[
+                  s^{m+1}(R+3)<\delta ,
+\]
+its one-body average differs from $M^2/4$ by less than $\epsilon$ once
+$L$ is sufficiently large. The threshold is chosen after $s$ and $R$.
+Related estimates control the change in complex amplitude between moving
+sites. These conclusions persist in a neighborhood of the couplings at
+each fixed scale.
+
+\topic{Controlling rare occupations and low energies}
+Conditional insertion bounds and estimates on nearest-neighbor swaps
+control the cost of missing exchanges, even when the deleted pairs depend
+on the occupation configuration. On a square of side $2^{n^{10}}$, the
+resulting low-energy test for the antisymmetric hop has upper bound
+$2^{-8n^6}$ for every test vector of norm at most one whose quadratic-form
+energy above the selected source ground level is at most
+$t\,2^{-(n^{10}+\lfloor n^{10}/2\rfloor)}$.
+Here $n$ is chosen sufficiently large first, followed by a sufficiently large
+box, and in this auxiliary test the positive source is taken to zero at fixed
+volume.
+
+\topic{The decay scale}
+Put $W=i(b-b^\dagger)$. For equal-time distance $s=\norm{x}_\infty$
+and, separately, for imaginary time $s\ge0$ at one site, the absolute
+two-point function of $W$ in $\eta$ obeys
+\[
+ C\,\exp\!\left[-10^{-5}\{\log(\e+s)\}^{3/5}\right].
+\]
+The ratio $6/10$ of the two powers of $n$ accounts for the exponent.
+The bound beats every inverse power of $\log(\e+s)$.
+
+\topic{Why positivity survives the frequency limit}
+A strip trial uses the decay to obtain a number $c_*>0$ independent of
+$\nu$. In suitably chosen source boxes its contact term minus twice the
+strip response is at least $c_*$ for \emph{all} $\nu>0$. Matching the odd
+moments with the physical ones transfers the inequality at each fixed
+frequency to $k_a(\nu)$ on page 4. Since the same lower bound survives
+as $\nu\downarrow0$, the result is $0<D_x=D_y\le2tG$.
+
+\route{See \lean{polynomial_phase_rigidity}, \lean{polynomial_local_order},
+\lean{robust_exchange}, and \lean{ordered_current}. The final two steps are
+\lean{XXZ/BeaconDecay.lean} and \lean{XXZ/RipplePositive.lean}, exposed as \lean{ordered_decay}
+and \lean{ordered_optical}.}
+
+\guidepage{6}{The ordered phase}{Which parameters are covered?}
+\flag{Derived}The transverse maximum $M(t,K,\mu)$ is jointly continuous
+throughout the open easy plane. Thus the set
+\[
+ \mathcal O=\{(t,K,\mu):t>0,\quad |K|<2t,\quad M(t,K,\mu)>0\}
+\]
+is open in all three parameters. Every point in $\mathcal O$ has
+condensate density $M^2/4$ and positive isotropic optical weight.
+
+\topic{Three inclusions in the same open set}
+\textbf{1.\ The full nonsaturated XY band.}
+For $K=0$ the density is a continuous, strictly increasing bijection
+from $-4t<\mu<4t$ onto $0<\rho<1$. Put $m_*=\min(\rho,1-\rho)$.
+At every such point
+\[
+         \cond>m_*/5000,\qquad
+         D_a\ge 2t\cond^2/G > 2t m_*/5000^2.
+\]
+For each fixed $(t,\mu)$ in this band there is $r>0$ such that \emph{both}
+attraction and repulsion with $|K|<r$ stay in $\mathcal O$.
+The radius can depend on the point.
+
+\textbf{2.\ Every repulsive easy-plane center.}
+At $u=0$ and $0\le\Delta<1$, the quantitative bounds are
+$\cond\ge1/1000$ and $D_a\ge t/1000$. The proof on page 9 covers real
+intervals of anisotropy and joins them at shared endpoints.
+
+\textbf{3.\ A uniform neighborhood of isotropy.}
+There is a dimensionless $\epsilon>0$ such that
+$1-\epsilon<\Delta<1$ and $|u|<\epsilon$ imply membership in $\mathcal O$.
+The stronger estimates $M>4/25$, $\cond>1/200$ and $D_a>0$ extend to
+$\Delta=1$ for $0<|u|<\epsilon$.
+
+\topic{Continuity and the limits of the conclusion}
+Compactness gives upper semicontinuity of $M$. Nonnegativity therefore
+gives continuity at its zeros. At an ordered point one needs a lower
+bound as the couplings vary. The proof iterates finite-scale estimates
+and compares the resulting low-energy polarization with the local upper
+bound. On $-1<\Delta\le1$ it gives continuity relative to that region,
+including the isotropic center.
+
+\topic{Where the amplitude vanishes}
+If $K>-2t$, the region $\mu\le-4t$ has the vacuum as its unique
+minimizer. For $\mu\ge4K+4t$ the unique minimizer has density one.
+At and beyond these thresholds $M=D_x=D_y=0$. For $K\le-2t$ the
+pressure is $\max(0,\mu-2K)$.
+
+Inside the easy plane the pressure is continuously differentiable in
+$\mu$, and its derivative is the common density.
+
+\scope Determining whether the entire nonsaturated easy plane is ordered
+goes beyond the three inclusions above.
+
+\route{\lean{xy_equation}, \lean{xy_order}, \lean{xy_optical},
+\lean{repulsive_plane}, \lean{isotropic_neighborhood} and \lean{ordered_region}
+give the inclusions. See also \lean{plane_equation}, \lean{saturated_region},
+\lean{strong_attraction} and \lean{boundary_continuity}.}
+
+\guidepage{7}{Isotropic point}{The sphere of periodic phases}
+\flag{Definitions}At $\Delta=1$, $u=0$ write $S^+=b^\dagger$,
+$S^-=b$ and $S^z=n-\half$. The spin representation for general couplings is
+\[
+ H=\sum_{\langle i,j\rangle}\!
+ \left[-J(S_i^x S_j^x+S_i^y S_j^y)+K S_i^z S_j^z\right]
+ -Ju\sum_i S_i^z+\frac{K-\mu}{2}V .
+\]
+Changing the transverse signs on one sublattice gives the
+antiferromagnetic convention on the infinite square lattice and even tori.
+The original periodic boson definition still applies to every odd torus.
+
+\topic{Coordinates of a pure direction}
+\begin{minipage}[c]{.355\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,every node/.style={text=ink,font=\small}]
+\fill[paperblue] (0,0) circle (1.7);
+\draw[muted,thin] (0,0) circle (1.7);
+\fill[mint] (0,0) ellipse (1.7 and .54);
+\draw[evergreen,dashed] (1.7,0) arc (0:180:1.7 and .54);
+\draw[evergreen] (-1.7,0) arc (180:360:1.7 and .54);
+\draw[muted,->] (0,-1.95) -- (0,2.08) node[right] {$q$};
+\draw[muted,->] (-1.94,0) -- (2.08,0) node[below] {$\Rea z$};
+\draw[muted,->] (1.08,.79)--(-1.33,-.97) node[below] {$\Im z$};
+\draw[burnt,densely dashed] (1.2,1.06)--(1.2,-.21)--(0,0);
+\draw[burnt,->,line width=1pt] (0,0)--(1.2,1.06);
+\fill[burnt] (1.2,1.06) circle (1.7pt);
+\node[text=burnt,above] at (1.40,1.11) {$(z,q)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.61\linewidth}
+\flag{Derived}One continuous spin orbit $F$ is indexed by
+$|z|^2+q^2=1$ in $\C\times\R$. For every site $x$,
+\[
+\begin{aligned}
+ F(z,q)(b_x)&=\rN z,\\
+ F(z,q)(n_x)-\half&=(-1)^{x_1+x_2}\rN q.
+\end{aligned}
+\]
+Here $\rN=M/2$ at the isotropic center.
+The lower bound $\rN^2\ge81/10000$ separates
+distinct directions by their one-site expectations.
+\end{minipage}
+
+\topic{The period matters}
+An infinite state of period $\ell$ is a periodic minimum when averaging
+its translates over one cell gives a one-cell minimizing state.
+For every period these minima are exactly the probability mixtures of $F$
+that satisfy the specified period. The mixing measure is unique.
+For an even period the extreme periodic minima are precisely the points of
+the sphere. At an odd period the periodicity condition remains essential.
+For example, a pure north pole alternates between two distinct densities.
+Translating it by an odd period interchanges those values. Any admissible
+odd-period mixture must therefore have zero mean $q$.
+
+\topic{Two kinds of clustering}
+In each direction the connected correlation
+$\omega(A\tau_x B)-\omega(A)\omega(\tau_x B)$ tends to zero as $x$
+leaves finite sets. Keeping the translate in the second factor respects
+the staggered sign. In imaginary time the bounded word table starts at
+$\omega(AB)$ and obeys $\partial_s F_s(A,B)=-F_s(A,[H,B])$ with local
+commutators. Its unique solution tends to $\omega(A)\omega(B)$.
+For one-cell minima the separate intensity identity is
+$\cond+\bz=\rN^2$.
+
+\route{\lean{PeriodicMin}, \lean{spinOrbit}, \lean{neelMixture},
+\lean{SpatialCluster} and \lean{Euclidean} fix the conventions.
+Use \lean{neel_sphere}, \lean{neel_time_cluster}, \lean{euclidean_unique}
+and \lean{neel_sum_rule}.}
+
+\guidepage{8}{Certified bounds}{A quantitative N\'eel radius}
+\flag{Derived}Normalize to $J=1$. At the isotropic center,
+the spectral test uses a linear combination $m$ of spin moments and the
+nearest-neighbor expectation
+\[
+ p=-\tfrac14\avg{\boldsymbol{\sigma}_0\cdot
+                   \boldsymbol{\sigma}_{e_x}}
+\]
+in the antiferromagnetic convention. The proof must control both
+frequency and space. A pressure bound alone does not give a radius.
+
+\topic{Time moments and spatial inequalities}
+Local commutators reduce the needed moments through order five to
+finite lists of Pauli products, while reflection positivity gives quadratic
+inequalities at auxiliary frequencies. The frequency calculation bounds
+the integrated cost by $0.020731$, with the coefficient at the origin positive
+and at most one.
+
+The spatial calculation expands ordinary and reflected Gram forms into
+a common basis, bounding products of $k$ Pauli dot products in absolute
+value by $3^k$. Stationarity identities include every edge
+that meets the operator support, yielding the integer inequality
+\[
+ Bm\ge c+4ep-F,\qquad B=2^{24}\cdot384\cdot 2^{64},
+\]
+where $F$ bounds the full weighted residual. The exact constants below
+correspond to the final arithmetic step in the generated certificate
+\lean{XXZ/Atlas/Credit.lean} (unpacked from the companion archive):
+\[
+\begin{aligned}
+ c&=-108361959538876853329575542784,\\
+ e&=\phantom{-}83103305103326772237642498048,\\
+ F&=\phantom{-}6102002269771995455422464 .
+\end{aligned}
+\]
+
+\topic{Accounting for all coefficients}
+\flag{Numerical inputs}The witness consists of 14 Gram blocks, 3,002 stationarity
+relations, and 159,995 coordinates stored in 313 pages of at most
+512 coordinates each. Using a radix of $2^{128}$ permits packed computations,
+with coefficient bounds proved first so that componentwise equalities are
+recovered unambiguously from packed integer equalities.
+
+\flag{Derived}The strip trial gives $p\ge0.33438926$ on sufficiently large
+boxes; substituting this lower bound yields $m>0.023454$, and deducting the
+frequency cost leaves more than $27/10000$ for the mixed component. By isotropy,
+this implies $\rN^2=\cond+\bz\ge3(27/10000)=81/10000$.
+The auxiliary even-box calculation enters through the infinite-volume
+identification of the intensity.
+
+\route{See \lean{docs/Theorems.md} and \lean{docs/Audit.md} for the
+reflection-positivity, strip, and Gram-certificate modules. The arithmetic is
+combined in \lean{XXZ/AtlasEnergy.lean} to prove \lean{neel_lower}.}
+
+\guidepage{9}{Certified bounds}{Covering the half-filled line}
+\flag{Derived}At $u=0$, the one-body correlation has a pointwise spatial
+limit for $\Delta\ge0$, and the staggered correlation does for $\Delta>0$.
+In the open easy plane $\bz=0$. For $\Delta>1$ the transverse condensate
+vanishes. On $\Delta\ge0$ the sum is independent of the chosen minimizer
+and continuous through $\Delta=1$. Quantitative estimates come from a collection of
+inequalities that preserve the actual anisotropy.
+
+\topic{A finite list of intervals}
+The following endpoints are integers in units of $1/1000$. Consecutive
+entries on each line give closed intervals. The equalities at shared
+endpoints remove the possibility of a missing open strip.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\footnotesize,text=ink}]
+\foreach \i/\v in {0/445,1/542,2/680,3/799,4/870,5/915,6/950,7/982,8/997,9/1000}{
+ \ifnum\i<9\draw[evergreen,line width=1.2pt] (1.62*\i,.9)--(1.62*\i+1.62,.9);\fi
+ \fill[evergreen] (1.62*\i,.9) circle (2pt);
+ \node[above] at (1.62*\i,1) {\v};
+}
+\foreach \i/\v in {0/1000,1/1002,2/1010,3/1020,4/1030,5/1040,6/1055,7/1070,8/1100,9/1200}{
+ \ifnum\i<9\draw[burnt,line width=1.2pt] (1.62*\i,0)--(1.62*\i+1.62,0);\fi
+ \fill[burnt] (1.62*\i,0) circle (2pt);
+ \node[below] at (1.62*\i,-.1) {\v};
+}
+\node[text=muted] at (7.29,.45) {Consecutive intervals, drawn with equal spacing};
+\end{tikzpicture}
+\end{center}
+A small-anisotropy estimate covers $0\le\Delta\le89/200$ and a strip
+bound covers $\Delta\ge6/5$. At $\Delta=1$ (labeled $1000$ above), the sum rule
+on page 7 applies; inferring an individual intensity from the sum uses the
+strict side condition $\Delta<1$ or $\Delta>1$.
+
+\topic{Why the interiors follow}
+Choose nonnegative barycentric coordinates $x,y$ with $x+y=1$ on one
+interval. The residual in each coordinate has degree at most five.
+Combining the two endpoint tests and homogenizing gives degree six.
+For each of the seven monomials $x^{6-k}y^k$ the proof compares the
+constant contribution with the sum of the absolute values of all
+nonidentity coefficients. The norm bound on each Pauli word turns the
+seven inequalities into one valid for every real point of the interval.
+Integer arithmetic also checks the index ranges and signs.
+
+\topic{Consequences on the two sides}
+For all centered one-cell minima,
+\[
+\begin{aligned}
+ 0\le\Delta<1&\ \Longrightarrow\quad \cond\ge1/1000,\quad D_a\ge t/1000,\\
+ \Delta>1&\ \Longrightarrow\quad \bz\ge1/2000,\quad \cond=0.
+\end{aligned}
+\]
+The optical bound uses the common optical limit and the centered
+inequality $D_a\ge t\cond$. As $\Delta\downarrow1$ from the easy axis
+at fixed $t$, $\bz$ tends to the entire squared N\'eel radius.
+
+\route{The interval joins live in the generated archive modules
+\lean{XXZ/Surf/Chain.lean} and \lean{XXZ/Chord/Chain.lean}.
+See \lean{docs/Audit.md} and the theorems \lean{repulsive_plane},
+\lean{checkerboard_order}, \lean{axis_endpoint}, and \lean{isotropic_band}.}
+
+\guidepage{10}{Charge and width}{Half filling and the odd torus}
+\flag{Definitions}Fix $t,K$ and write $h=\mu-2K$. The plateau
+half-width $\hc$ is the supremum of $a\ge0$ such that
+$P(2K+h)=P(2K)+h/2$ on $|h|\le a$. In the thermodynamic limit the
+linear identity holds exactly on $|h|\le\hc$, including the endpoints.
+
+\topic{What a charge gap measures}
+Let $E_L$ be the minimum of $H_0=H(t,K,2K)$ on the entire periodic box.
+For every integer $n$ and normalized vector $v$ of particle number $n$,
+the finite charge test of size $a$ asks for
+\[
+         \avg{v,H_0 v}-E_L\ \ge\ a\,|n-V/2|.
+\]
+\flag{Derived}This test is equivalent to the finite pressure being linear
+with slope $1/2$ on $|h|\le a$. Particle-number sectors enter as tests
+against the same grand-canonical minimum. Neutral excitations at $n=V/2$
+have zero right-hand side.
+
+On an odd torus $V/2$ is half-integral. Particle--hole symmetry pairs
+ground sectors of distinct particle numbers. In fact,
+\[
+ P_L(2K+h)\ge P_L(2K)+h/2+|h|/(2V).
+\]
+A positive charge gap on \emph{every} integer side length is impossible.
+This obstruction to the finite-box test vanishes in the pressure limit.
+
+\topic{The precise easy-axis theorem}
+For each $\Delta>1$ there are $0<a\le\hc$, $b,c,C>0$ and integers
+$R>0,N$ such that the charge test holds for $L\ge N$ whenever
+$2R\mid(L+3)$. At the same sizes and all $\beta\ge b$,
+\[
+  0\le P_{\beta,L}(2K+h)-P_{\beta,L}(2K)-h/2
+        \le C\e^{-c\beta}\quad (|h|\le a).
+\]
+For the infinite-volume thermal pressure, every supporting slope $\rho$
+at $2K+h$ satisfies
+\[
+             (a-|h|)\,|\rho-\half|\le C\e^{-c\beta},\qquad |h|<a.
+\]
+This gives exponential concentration on compact subintervals.
+At zero temperature all minimizers have density $1/2$ throughout
+$|h|<\hc$, and the derivative of the filling is zero.
+
+\topic{A stronger statement at large repulsion}
+For $K\ge128t$, the charge test holds on \emph{every} even torus with
+$a=2K-128t$. For every $\beta>0$ and $|h|<\hc$, the thermal bound extends
+to the full interior of the maximal plateau. Put $r=\hc-|h|$. Then
+\[
+ \beta r\,|\rho-\half|\le 4\exp[-\beta r(K/2-32t)/(2\hc)] .
+\]
+
+\route{\lean{ChargeGap} and \lean{HeatTangent} are independent definitions.
+See \lean{odd_torus}, \lean{charge_test}, \lean{plateau_exact},
+\lean{plateau_properties}, \lean{axis_plateau}, \lean{strong_plateau}
+and \lean{strong_tangent}.}
+
+\guidepage{11}{Charge and width}{Why the plateau has positive width}
+\flag{Derived}At the symmetry center let $Q=N_{\rm part}-V/2$.
+For an edge $e$ write $E_e$ for the projector onto unequal occupations
+and $T_e$ for the exchange between them. If $K>2t$ both coefficients in
+\[
+              -H_0=\sum_e[t(E_e+T_e)+(K/2-t)E_e]
+\]
+are positive. For a time step $\delta=\beta/n$, we expand
+$(I-\delta H_0)^n$ into records with three choices at each step.
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Record} & \textbf{Weight} & \textbf{Operator}\\
+\midrule
+No event & $1$ & Identity\\
+Allow exchange on edge $e$ & $\delta t$ & $E_e+T_e$\\
+Keep the two site lines & $\delta(K/2-t)$ & $E_e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{From colors to charge}
+On an even torus complement the occupancy bit on one sublattice.
+The remaining constraints identify colors. A record $v$ with $k(v)$
+components has weight $p(v)$ equal to the product of its step weights
+times $2^{k(v)}$. For each component $r$ the difference $w_r$ between
+the two sublattice counts on a time slice is independent of the slice.
+A nonzero $w_r$ forces the component to visit every time layer.
+
+The independent color signs $\sigma_r$ give $2Q=\sum_r w_r\sigma_r$.
+Consequently the centered trace ratio is the time-mesh limit of
+\[
+ \frac{\sum_v p(v)\prod_r\cosh(\beta h w_r/2)}{\sum_v p(v)} .
+\]
+Every initial occupation contributes to this sum.
+
+\topic{Bounding the exceptional regions}
+The uniform checkerboard bound controls the local test for a large
+component. The proof marks exceptional blocks where neighboring choices
+disagree or miss a long path. Joint bounds on specified bad blocks pay
+for the number of ways to locate a region capable of carrying charge.
+For a suitable fixed block width $R$ this gives $a=R^{-3}$ and a pressure
+error at most $2\e^{-\beta/(2R)}$ in the allowed boxes.
+
+Removing the time mesh at fixed volume and temperature and then cooling a
+fixed box yields the charge gap. Taking the volume limit first at fixed
+temperature instead gives the thermal tangent bound on page 10, since the
+pressure limit is already established along all integer side lengths.
+
+\route{In \lean{XXZ/Results.lean}, \lean{axis_plateau} applies
+\lean{Sun.complete} to the unconditional \lean{checkerboard_order} bound; see
+\lean{docs/Audit.md} for the finite-box period and temperature quantifiers.}
+
+\guidepage{12}{Charge and width}{How the plateau closes near isotropy}
+\flag{Derived}There are constants $c>0$ and $0<\epsilon\le1$,
+independent of $t$, such that for $d=\Delta-1\in(0,\epsilon)$,
+\[
+                  c\,d \ \le\ \frac{\hc}{J}\ \le\ 39\sqrt d .
+\]
+The lower estimate requires control of the dependence on anisotropy.
+Positivity of the half-width at each fixed easy-axis coupling would permit
+it to shrink faster than any power.
+
+\topic{Upper estimate from a tilted state}
+A variational rotation gives
+\[
+ \hc^2\max\{\bz,\rN^2\}\le 4(K^2-J^2).
+\]
+The radius in this comparison is the one at isotropy for the same $t$.
+Using $\rN^2\ge81/10000$ and
+$(1+d)^2-1\le3d$ for $d\le1$ gives
+$\hc/J\le(200\sqrt3/9)\sqrt d\le39\sqrt d$.
+
+\topic{Lower estimate from local changes of records}
+By homogeneity, we first normalize to $J=1$, fix $d$, and choose a dyadic
+scale $b$ with $1\le db^2\le4$. The large staggered component at isotropy
+supplies uniform constants. Orienting each vertical segment by its
+sublattice sign produces turning rules that define a finite permutation,
+and a first-passage count along its cycles together with estimates for
+changes of the coarse signs controls the exceptional regions.
+
+For a path that traverses a block, local edits insert a connection
+to the selected large component. The proof reserves disjoint time
+windows, transports the allowed colors in both directions, and
+recovers the original record from the modified record and its marks.
+Accounting for the number of possible marks closes the multiscale argument
+at a field proportional to $d$.
+
+\topic{Order of operations}
+At each fixed $d$, the proof uses auxiliary spatial sides divisible by $2b^4$.
+At fixed box size and integer inverse temperature $T$, it takes $Tn$ steps of
+size $1/n$ and lets the time mesh vanish, then sends $T\to\infty$ in that box,
+passes to the thermodynamic pressure limit via its established existence along
+all integer sizes, and finally restores $J=2t$.
+
+\scope These inequalities bound the approach to zero, leaving the
+exact critical exponent open.
+
+\route{\lean{tilt_bound} and \lean{width_sqrt} give the upper estimate.
+For the lower estimate, see \lean{XXZ/WickLinear.lean}, \lean{Spool.linear}, and
+\lean{docs/Theorems.md}. The public conjunction is \lean{width_linear}.}
+
+\guidepage{13}{Strong repulsion}{The lower edge at strong repulsion}
+\flag{Definitions}A hard-square state is translation invariant and has
+$\omega(n_xn_y)=0$ on every nearest-neighbor edge. Define
+\[
+ d_{\rm h}=\half-\rho,\qquad
+ \kappa=2\sum_{a=x,y}\Rea\,\omega(b_0^\dagger b_{e_a}),\qquad
+ \cs=\sup_{d_{\rm h}>0}\frac{\kappa}{d_{\rm h}},
+\]
+where the supremum ranges over hard-square states. The kinetic bound
+$\kappa\le\cs d_{\rm h}$ also holds at zero defect.
+
+\topic{The strict numerical interval}
+\flag{Derived}The chain construction gives the reference value $4/\pi$.
+A different trial state, made from reflected strips of height nine, proves
+a strict improvement. The opposite inequality follows from a local
+price bound on all allowed windows. Thus
+\[
+     \frac4\pi <1.273432<\cs\le
+              \frac{22786652879901}{16000000000000}<1.4241659 .
+\]
+\flag{Numerical inputs}The trial uses 89 allowed columns and 19 auxiliary
+indices. Integer identities check the transfers, positivity estimates
+and moves across shared rows. In particular the two lower estimates for
+inward motion add to
+\[
+ 0.132421244128+0.132309243658=0.264730487786 .
+\]
+The required threshold is at most $0.2647289905175$. The positive
+margin $0.0000014972685$ survives the residual bounds. These decimal
+constants denote exact rational numbers.
+
+\topic{Passing to the physical edge}
+\flag{Derived}At fixed $t,\mu$, the full pressure decreases to the
+hard-square pressure as $K\to\infty$. The latter is $\mu/2$ exactly for
+$\mu\ge t\cs$. Connecting this to the \emph{moving} lower edge
+$\mu_c=2K-\hc$ requires a separate uniform estimate.
+
+Hard-square trials give the lower limit. Conversely, for every $q>\cs$
+and sufficiently large $K/t$, the finite charge bound on all sufficiently
+large even boxes has size $2K-qt$. Hence $\mu_c/t\le q$. Together these
+estimates give
+\[
+ \forall\epsilon>0\quad\exists B\quad
+    \forall\, t>0,\ K/t\ge B:\qquad |\mu_c/t-\cs|<\epsilon .
+\]
+The edge uses the infinite-volume pressure at each fixed coupling.
+
+\route{\lean{hard_square}, \lean{edge_lower}, \lean{edge_charge},
+\lean{edge_limit}, \lean{hard_square_upper} and \lean{hard_square_strict}.
+See \lean{docs/Certificates.md} for the height-nine certificate group.}
+
+\guidepage{14}{Proof audit}{Reading and checking the proof}
+\flag{Definitions}The project pins Lean 4.36.0 and Mathlib v4.36.0. This Git
+repository holds the 2,719 handwritten Lean source files, while the 30,772
+generated integer-certificate files unpack from the Zenodo companion archive
+(DOI \href{https://doi.org/10.5281/zenodo.25539691}{10.5281/zenodo.25539691};
+\lean{docs/Certificates.md}) to form all 33,490 buildable modules. The
+specification imports only Mathlib and limits proof slots to the 132 public
+theorems; the solution never imports the specification.
+
+\topic{Follow a single result}
+To trace the small-anisotropy bound, search for \lean{width_linear}
+in each file below; the same route applies to all 132 theorems.
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{File} & \textbf{What to check}\\
+\midrule
+\lean{Challenge.lean} & Public type, common constants, and definitions of $\Delta$, $J$, and $\hc$.\\
+\lean{XXZ/Results.lean} & Proof body, where the isotropic radius feeds the uniform lower bound.\\
+\lean{Solution.lean} & Instantiation of the internal theorem to the public definitions.\\
+\lean{Axioms.lean} & Exact axiom query for the public theorem.\\
+\lean{docs/verified.txt} & Recorded axiom dependencies and final declaration checks.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{What one verification run checks}
+The source audit reconstructs the model definitions, checks public types and
+target order, and traverses solution imports. The build uses fresh objects,
+one CPU per worker, and one log per job; once the schedule finishes, logs are
+validated in fixed order. Lean loads both declaration environments separately
+and confirms that every public theorem depends only on
+\lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}.
+
+\flag{Numerical inputs}The Lean kernel checks all certificate inequalities
+directly from the unpacked generated files, so candidate generation is
+optional. A provenance script rebuilds the integer tables in an isolated
+directory and compares them byte-for-byte against \lean{docs/Certificates.md}.
+
+\scope This record covers the standard Lean kernel only; external kernel replay
+and literature priority claims lie outside its scope. Manifests and SHA-256
+digests in \lean{docs/Certificates.md} record each certificate group's provenance.
+
+\route{After unpacking the archive, run \lean{scripts/verify.sh --record}
+as described in \lean{docs/Verification.md}; see \lean{docs/Audit.md} and
+\lean{docs/Certificates.md} for quantifiers and restoration.}
+
+\end{document}

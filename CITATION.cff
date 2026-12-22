@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using these metadata."
+title: "Ground-State Phases, Optical Drude Weight, and the Zero-Magnetization Plateau in the Square-Lattice Spin-1/2 XXZ Model (Lean 4 Formalization)"
+type: software
+authors:
+  - family-names: Misaki
+    given-names: Kou
+    affiliation: "Sakana AI"
+    orcid: "https://orcid.org/0009-0002-7439-7066"
+repository-code: "https://github.com/takkyu2/square-xxz-lean"
+version: "1.0.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25539691"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25539691"
+    description: "Zenodo archival snapshot and generated Lean certificate archive (v1.0.0)"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - quantum spin systems
+  - square lattice
+  - XXZ model
+  - hard-core bosons
+  - Bose-Einstein condensation
+  - Néel order
+  - optical Drude weight
+  - magnetization plateau
+  - hard-square model
